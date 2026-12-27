@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>あなたの名前のポートフォリオ</title>
+<meta name="claude:search" content="C言語を学ぶ人の自己紹介・ポートフォリオサイト。プロフィール、作ったプログラム、学んだこと、連絡先を1ページにまとめている。白とグレーを基調に、積み木の立体と重心を描いた藍色の図が入った落ち着いたデザイン。">
+<meta name="description" content="C言語を学びながら作ったプログラムを紹介するポートフォリオサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* 色を変えたいときはここを編集(左が明るい画面、右が暗い画面の色) */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#17191f);
+  --ink:light-dark(#1c2230,#eceef3);
+  --sub:light-dark(#565e6e,#a9b0be);
+  --plane:light-dark(#e6e7e6,#22252d);
+  --line:light-dark(#cfd1d1,#3a3f4a);
+  --blue:light-dark(#2c4a7c,#9db8e6);
+  --top:light-dark(#8fa8cf,#8ba6d2);
+  --left:light-dark(#3d5c90,#4a679b);
+  --right:light-dark(#2a4470,#344f80);
+  --edge:light-dark(#dfe7f3,#1d2a44);
+  --mark:#ffd400;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,pre{margin:0}
+h1,h2,h3{font-weight:700;line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.25}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:21px}
+a{color:var(--blue);text-underline-offset:.3em}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.band{padding-inline:max(5vw,20px)}
+.in{max-width:1160px;margin-inline:auto}
+section.band{padding-block:clamp(56px,8vw,104px)}
+
+.top{background:var(--plane)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:14px}
+header a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+header a:hover{text-decoration:underline}
+header>a{font-weight:700}
+nav{display:flex;gap:22px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;padding-block:16px 56px}
+.hero p{margin-top:20px;max-width:30em}
+.hero svg{display:block;width:100%;height:auto}
+.floor{fill:var(--bg)}
+.grid{stroke:var(--line);fill:none}
+.t,.l,.r{stroke:var(--edge);stroke-width:1.2;stroke-linejoin:round}
+.t{fill:var(--top)}.l{fill:var(--left)}.r{fill:var(--right)}
+.lead{stroke:var(--ink);stroke-width:1.5;fill:none}
+.dot{fill:var(--mark);stroke:#1c2230;stroke-width:2.5}
+svg text{fill:var(--ink);font-size:19px;font-weight:500}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px}
+dl{display:grid;grid-template-columns:7em minmax(0,1fr);margin-top:28px;border-top:1px solid var(--line)}
+dt,dd{padding-block:14px;border-bottom:1px solid var(--line)}
+dt{font-weight:700}
+
+#works{background:var(--plane)}
+article{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;padding-block:36px;border-top:1px solid var(--line)}
+#works h2{margin-bottom:32px}
+article p{margin-top:10px;max-width:34em}
+article a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:6px}
+pre{overflow-x:auto;background:var(--bg);padding:18px 20px;font:15px/1.75 ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+
+.mail{display:inline-block;margin-top:16px;font-size:clamp(20px,3vw,30px);font-weight:500;overflow-wrap:anywhere}
+footer{padding-block:28px;border-top:1px solid var(--line);color:var(--sub);font-size:14px}
+
+@media(max-width:680px){
+  .hero,.two,article{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-block:16px 36px}
+  svg text{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!-- 「★」の付いたコメントの場所を、自分の内容に書き換えてください -->
+<main>
+<div class="top band"><div class="in">
+  <header>
+    <a href="#">あなたの名前</a><!-- ★名前 -->
+    <nav aria-label="メニュー">
+      <a href="#about">自己紹介</a>
+      <a href="#works">作品</a>
+      <a href="#contact">連絡先</a>
+    </nav>
+  </header>
+  <div class="hero">
+    <div>
+      <!-- ★名前とひとこと -->
+      <h1>あなたの名前</h1>
+      <p>C言語を勉強しています。配列や関数を使った小さなプログラムを、ひとつずつ書いて動かしています。</p>
+      <p>図は、作品「立体の重心」で扱っている15個のブロックと、プログラムが求めた重心の位置です。重心は立体の内側にあります。</p>
+    </div>
+    <svg viewBox="40 184 520 424" role="img" aria-label="15個のブロックを積んだ立体と、その重心の位置を示した図">
+<polygon class="floor" points="300,330 548,462 300,594 52,462"/>
+<path class="grid" d="M362 363L114 495"/>
+<path class="grid" d="M238 363L486 495"/>
+<path class="grid" d="M424 396L176 528"/>
+<path class="grid" d="M176 396L424 528"/>
+<path class="grid" d="M486 429L238 561"/>
+<path class="grid" d="M114 429L362 561"/>
+<polygon class="l" points="114,429 176,462 176,396 114,363"/>
+<polygon class="r" points="238,429 176,462 176,396 238,363"/>
+<polygon class="t" points="176,330 238,363 176,396 114,363"/>
+<polygon class="l" points="238,429 300,462 300,396 238,363"/>
+<polygon class="r" points="362,429 300,462 300,396 362,363"/>
+<polygon class="t" points="300,330 362,363 300,396 238,363"/>
+<polygon class="l" points="176,462 238,495 238,429 176,396"/>
+<polygon class="r" points="300,462 238,495 238,429 300,396"/>
+<polygon class="t" points="238,363 300,396 238,429 176,396"/>
+<polygon class="l" points="300,462 362,495 362,429 300,396"/>
+<polygon class="r" points="424,462 362,495 362,429 424,396"/>
+<polygon class="t" points="362,363 424,396 362,429 300,396"/>
+<polygon class="l" points="300,396 362,429 362,363 300,330"/>
+<polygon class="r" points="424,396 362,429 362,363 424,330"/>
+<polygon class="t" points="362,297 424,330 362,363 300,330"/>
+<polygon class="l" points="114,495 176,528 176,462 114,429"/>
+<polygon class="r" points="238,495 176,528 176,462 238,429"/>
+<polygon class="t" points="176,396 238,429 176,462 114,429"/>
+<polygon class="l" points="238,495 300,528 300,462 238,429"/>
+<polygon class="r" points="362,495 300,528 300,462 362,429"/>
+<polygon class="t" points="300,396 362,429 300,462 238,429"/>
+<polygon class="l" points="238,429 300,462 300,396 238,363"/>
+<polygon class="r" points="362,429 300,462 300,396 362,363"/>
+<polygon class="t" points="300,330 362,363 300,396 238,363"/>
+<polygon class="l" points="238,363 300,396 300,330 238,297"/>
+<polygon class="r" points="362,363 300,396 300,330 362,297"/>
+<polygon class="t" points="300,264 362,297 300,330 238,297"/>
+<polygon class="l" points="238,297 300,330 300,264 238,231"/>
+<polygon class="r" points="362,297 300,330 300,264 362,231"/>
+<polygon class="t" points="300,198 362,231 300,264 238,231"/>
+<polygon class="l" points="362,495 424,528 424,462 362,429"/>
+<polygon class="r" points="486,495 424,528 424,462 486,429"/>
+<polygon class="t" points="424,396 486,429 424,462 362,429"/>
+<polygon class="l" points="176,528 238,561 238,495 176,462"/>
+<polygon class="r" points="300,528 238,561 238,495 300,462"/>
+<polygon class="t" points="238,429 300,462 238,495 176,462"/>
+<polygon class="l" points="300,528 362,561 362,495 300,462"/>
+<polygon class="r" points="424,528 362,561 362,495 424,462"/>
+<polygon class="t" points="362,429 424,462 362,495 300,462"/>
+<polygon class="l" points="238,561 300,594 300,528 238,495"/>
+<polygon class="r" points="362,561 300,594 300,528 362,495"/>
+<polygon class="t" points="300,462 362,495 300,528 238,495"/>
+<polygon class="l" points="238,495 300,528 300,462 238,429"/>
+<polygon class="r" points="362,495 300,528 300,462 362,429"/>
+<polygon class="t" points="300,396 362,429 300,462 238,429"/>
+      <path class="lead" d="M118 246V300L295.9 424.6"/>
+      <circle class="dot" cx="295.9" cy="424.6" r="10"/>
+      <text x="44" y="212">重心</text>
+      <text x="44" y="237">(2.93, 3.00, 1.53)</text>
+    </svg>
+  </div>
+</div></div>
+
+<section class="band" id="about"><div class="in two">
+  <h2>自己紹介</h2>
+  <div>
+    <!-- ★自己紹介文 -->
+    <p>はじめまして。プログラミングの基礎を身につけるため、C言語で練習を続けています。書いたコードはGitHubに残し、間違いを見つけたら直しながら進めています。</p>
+    <!-- ★学んでいること -->
+    <dl>
+      <dt>言語</dt><dd>C言語</dd>
+      <dt>基本文法</dt><dd>条件分岐、繰り返し、キーボードからの入力</dd>
+      <dt>配列</dt><dd>1次元配列、2次元配列を使った行列の計算</dd>
+      <dt>関数</dt><dd>引数と戻り値を使った処理の分割(練習中)</dd>
+    </dl>
+  </div>
+</div></section>
+
+<section class="band" id="works"><div class="in">
+  <h2>作品</h2>
+  <!-- ★作品を増やすときは <article> から </article> までをコピー -->
+  <article>
+    <div>
+      <h3>立体の重心</h3>
+      <p>4×4のマスに積まれたブロックの高さを2次元配列で表し、立体全体の重心を求めます。ブロックを1個ずつ数えて、X・Y・Zそれぞれの平均を計算しています。</p>
+      <a href="https://github.com/urako7152-commits/bug-free-funicular/blob/main/REAM%282%29">「立体の重心」のコードを見る</a>
+    </div>
+    <figure><figcaption>実行結果</figcaption><pre>重心 X = 2.93
+重心 Y = 3.00
+重心 Z = 1.53</pre></figure>
+  </article>
+  <article>
+    <div>
+      <h3>奇数さがし</h3>
+      <p>入力された5つの整数を配列に入れ、2で割った余りを調べて、奇数だけを表示します。</p>
+      <a href="https://github.com/urako7152-commits/bug-free-funicular/blob/main/README.md">「奇数さがし」のコードを見る</a>
+    </div>
+    <figure><figcaption>3, 8, 15, 22, 7 を入力した結果</figcaption><pre>3は奇数である
+15は奇数である
+7は奇数である</pre></figure>
+  </article>
+  <article>
+    <div>
+      <h3>行列の足し算</h3>
+      <p>3×3の行列を2つ用意し、二重の繰り返しで同じ位置の数どうしを足します。この例では、すべての答えが10になります。</p>
+      <a href="https://github.com/urako7152-commits/bug-free-funicular/blob/main/READEM%283%29">「行列の足し算」のコードを見る</a>
+    </div>
+    <figure><figcaption>計算の内容</figcaption><pre>1 2 3   9 8 7   10 10 10
+4 5 6 + 6 5 4 = 10 10 10
+7 8 9   3 2 1   10 10 10</pre></figure>
+  </article>
+</div></section>
+
+<section class="band" id="contact"><div class="in two">
+  <h2>連絡先</h2>
+  <div>
+    <p>ご感想やご質問は、メールでお送りください。</p>
+    <!-- ★メールアドレス(2か所) -->
+    <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="band"><div class="in">© 2026 あなたの名前</div></footer><!-- ★名前 -->
+</body>
+</html>
